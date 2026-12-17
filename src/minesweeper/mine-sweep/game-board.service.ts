@@ -154,6 +154,7 @@ export class GameBoardService implements IGameBoardService
 
       const retVal = {
          playerStatus,
+         afterTurnId: turnId,
          nextTurnId: gameBoard.nextTurnId,
          cellsRevealed,
          safeCellsLeft: gameBoard.safeCellsLeft
