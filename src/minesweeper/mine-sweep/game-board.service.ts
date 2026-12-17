@@ -5,6 +5,7 @@ import {
 import {InjectModel} from '@nestjs/mongoose';
 import mongoose from 'mongoose';
 import ndarray from 'ndarray';
+import { NdArray } from "ndarray";
 
 import {CreateGameRequestDto} from './dto/requests/create-game-request.dto.js';
 import {MakeMoveRequestDto} from './dto/requests/make-move-request.dto.js';
@@ -36,7 +37,7 @@ export class GameBoardService implements IGameBoardService
 
       const cellCount = xSize * ySize;
       const boardState = new Int8Array(cellCount);
-      const cellGrid = ndarray(boardState, [xSize, ySize]);
+      const cellGrid: NdArray<Int8Array> = ndarray(boardState, [xSize, ySize]);
 
       const cellIndices = new Array<number>(cellCount);
       for (let ii = 0; ii < cellCount; ii++) {
@@ -104,8 +105,10 @@ export class GameBoardService implements IGameBoardService
          throw new BadRequestException(`y dimension, ${yCell}, is out of bounds.`);
       }
 
-      const cellGrid =
-         ndarray(gameBoard.boardState, [gameBoard.xSize, gameBoard.ySize]);
+      const cellGrid: NdArray<Int8Array> = ndarray(gameBoard.boardState, [
+         gameBoard.xSize,
+         gameBoard.ySize,
+      ]);
       let cellsRevealed: RevealedCellContent[];
       let playerStatus: PlayerStatus = PlayerStatus.PLAYING;
       let content = cellGrid.get(xCell, yCell);
@@ -170,7 +173,7 @@ export class GameBoardService implements IGameBoardService
 
    private expandRevealedCells(
       revealedCells: RevealedCellContent[],
-      cellGrid: ndarray<number>,
+      cellGrid: NdArray<Int8Array>,
       boundaryGen: (xIndex: number, yIndex: number) => IterableIterator<[number, number]>,
       fromXCell: number,
       fromYCell: number)
