@@ -1,4 +1,5 @@
 import {Max, Min} from 'class-validator';
+import {IRevealedCellContent} from '@jchptf/minesweeper-contract';
 
 /**
  * Cartesian coordinates and an indicator as to cell content.
@@ -9,7 +10,7 @@ import {Max, Min} from 'class-validator';
  * neighboring cells in this case, but it also usually means the game is over anyhow,
  * and only appears when we reveal all board content at game over.
  */
-export class RevealedCellContent
+export class RevealedCellContent implements IRevealedCellContent
 {
    @Min(0)
    readonly xCell: number;

@@ -1,7 +1,8 @@
 import {Min} from 'class-validator';
+import {ICreateGameRequestDto} from '@jchptf/minesweeper-contract';
 import {MaxByProduct} from '../../../utility/validation/max-by-product.constraint.js';
 
-export class CreateGameRequestDto {
+export class CreateGameRequestDto implements ICreateGameRequestDto {
    @Min(3)
    public readonly xSize: number = 0;
 
@@ -12,5 +13,3 @@ export class CreateGameRequestDto {
    @MaxByProduct(['xSize', 'ySize'])
    public readonly mineCount: number = 0;
 }
-
-export interface ICreateGameRequestDto extends CreateGameRequestDto { }
