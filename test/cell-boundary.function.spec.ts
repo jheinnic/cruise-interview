@@ -1,4 +1,4 @@
-import {getCellBoundaryGenerator} from '../src/minesweeper/mine-sweep/entity/cell-boundary.function';
+import {getCellBoundaryGenerator} from '../src/minesweeper/mine-sweep/entity/cell-boundary.function.js';
 import {fail} from 'assert';
 import {expect} from 'chai';
 
