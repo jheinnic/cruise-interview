@@ -1,8 +1,8 @@
 {
   "type": "module",
   "scripts": {
-    "clean": "rm -rf dist/*.js dist/*.d.ts build .nyc_output build coverage doc; mkdir build",
     "build": "npm run clean && tsc --declaration",
+    "clean": "rm -rf dist build doc .nyc_output && mkdir dist build doc",
     "cover": "npm test && nyc report --reporter=lcov",
     "doc": "node_modules/.bin/typedoc --mode modules --out doc src typings",
     "pub": "npm run build && npm publish --registry http://localhost:4873",
