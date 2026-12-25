@@ -1,7 +1,8 @@
 import {IsUUID} from 'class-validator';
+import {IResumeGameRequestDto} from '@jchptf/minesweeper-contract';
 import {UUID} from '../../../utility/uuid.type.js';
 
-export class ResumeGameRequestDto {
+export class ResumeGameRequestDto implements IResumeGameRequestDto {
    @IsUUID()
    public readonly gameBoardUuid: UUID;
 
@@ -9,5 +10,3 @@ export class ResumeGameRequestDto {
       this.gameBoardUuid = gameBoardUuid;
    }
 }
-
-export interface IResumeGameRequestDto extends ResumeGameRequestDto { }

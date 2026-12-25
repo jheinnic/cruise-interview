@@ -49,8 +49,5 @@
   "include": [
     "src/**/*.ts"
   ],
-  "exclude": [
-    "dist",
-    "node_modules"
-  ]
+   "exclude": ["src/cqrs/**", "dist/**", "node_modules/**"]
 }

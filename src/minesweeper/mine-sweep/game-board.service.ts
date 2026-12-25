@@ -11,7 +11,7 @@ import {CreateGameRequestDto} from './dto/requests/create-game-request.dto.js';
 import {MakeMoveRequestDto} from './dto/requests/make-move-request.dto.js';
 import {PlayerTurnOutcomeDto} from './dto/replies/player-turn-outcome.dto.js';
 import {GameCreatedDto} from './dto/replies/game-created.dto.js';
-import {PlayerStatus} from './dto/replies/player-status.enum.js';
+import {PlayerStatus} from '@jchptf/minesweeper-contract';
 import {RevealedCellContent} from './dto/replies/revealed-cell-content.class.js';
 import {IGameBoard} from './entity/game-board.interface.js';
 import {getCellBoundaryGenerator} from './entity/cell-boundary.function.js';

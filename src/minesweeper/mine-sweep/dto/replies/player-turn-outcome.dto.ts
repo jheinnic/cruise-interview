@@ -1,8 +1,8 @@
 import {IsDefined, IsPositive, Max, Min} from 'class-validator';
 import {RevealedCellContent} from './revealed-cell-content.class.js';
-import {PlayerStatus} from './player-status.enum.js';
+import {IPlayerTurnOutcomeDto, PlayerStatus} from '@jchptf/minesweeper-contract';
 
-export class PlayerTurnOutcomeDto
+export class PlayerTurnOutcomeDto implements IPlayerTurnOutcomeDto
 {
    @IsPositive()
    @Max(2147483647)
@@ -36,5 +36,3 @@ export class PlayerTurnOutcomeDto
       this.safeCellsLeft = safeCellsLeft;
    }
 }
-
-export interface IPlayerTurnOutcomeDto extends PlayerTurnOutcomeDto { }

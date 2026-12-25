@@ -1,7 +1,8 @@
 import {IsPositive, IsUUID, Max} from 'class-validator';
+import {IGameCreatedDto} from '@jchptf/minesweeper-contract';
 import {UUID} from '../../../utility/uuid.type.js';
 
-export class GameCreatedDto
+export class GameCreatedDto implements IGameCreatedDto
 {
    @IsUUID()
    public readonly gameBoardId: UUID;
@@ -16,5 +17,3 @@ export class GameCreatedDto
       this.nextTurnId = nextTurnId;
    }
 }
-
-export interface IGameCreatedDto extends GameCreatedDto { }
