@@ -1,10 +1,9 @@
-import {DynamicModule, Module, SingleScope} from '@nestjs/common';
+import {DynamicModule, Module} from '@nestjs/common';
 import {UTILITY_DI_TYPES} from './di.symbols.js';
 import {RandomGenerator} from './random-generator.class.js';
 import {V1UuidGenerator} from './v1-uuid-generator.service.js';
 import {V4UuidGenerator} from './v4-uuid-generator.service.js';
 
-@SingleScope()
 @Module({
    imports: [],
    providers: [{
@@ -14,13 +13,10 @@ import {V4UuidGenerator} from './v4-uuid-generator.service.js';
       provide: UTILITY_DI_TYPES.UuidGenerator,
       useClass: V1UuidGenerator
    }],
-   exports: [{
-      provide: UTILITY_DI_TYPES.RandomGenerator,
-      useClass: RandomGenerator
-   }, {
-      provide: UTILITY_DI_TYPES.UuidGenerator,
-      useClass: V1UuidGenerator
-   }],
+   exports: [
+      UTILITY_DI_TYPES.RandomGenerator,
+      UTILITY_DI_TYPES.UuidGenerator,
+   ],
 })
 export class UtilityModule
 {
