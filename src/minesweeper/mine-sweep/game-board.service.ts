@@ -1,37 +1,44 @@
 import {
-   BadRequestException, ConflictException, Inject, Injectable, NotAcceptableException,
-   NotFoundException
-} from '@nestjs/common';
-import {InjectModel} from '@nestjs/mongoose';
-import mongoose from 'mongoose';
-import ndarray from 'ndarray';
+   BadRequestException,
+   ConflictException,
+   Inject,
+   Injectable,
+   NotAcceptableException,
+   NotFoundException,
+} from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import mongoose from "mongoose";
+import ndarray from "ndarray";
 import { NdArray } from "ndarray";
 
-import {CreateGameRequestDto} from './dto/requests/create-game-request.dto.js';
-import {MakeMoveRequestDto} from './dto/requests/make-move-request.dto.js';
-import {PlayerTurnOutcomeDto} from './dto/replies/player-turn-outcome.dto.js';
-import {GameCreatedDto} from './dto/replies/game-created.dto.js';
-import {PlayerStatus} from '@jchptf/minesweeper-contract';
-import {RevealedCellContent} from './dto/replies/revealed-cell-content.class.js';
-import {IGameBoard} from './entity/game-board.interface.js';
-import {getCellBoundaryGenerator} from './entity/cell-boundary.function.js';
-import {getCellIndexToCoordinates} from './entity/cell-index-to-coordinates.function.js';
-import {IGameBoardService} from './interfaces/game-board-service.interface.js';
-import {HAS_MINE_CONTENT} from './interfaces/constants.js';
-import {IRandomGenerator} from '../utility/random-generator.interface.js';
-import {UUID} from '../utility/uuid.type.js';
-import {UTILITY_DI_TYPES} from '../utility/di.symbols.js';
+import { CreateGameRequestDto } from "./dto/requests/create-game-request.dto.js";
+import { MakeMoveRequestDto } from "./dto/requests/make-move-request.dto.js";
+import { PlayerTurnOutcomeDto } from "./dto/replies/player-turn-outcome.dto.js";
+import { GameCreatedDto } from "./dto/replies/game-created.dto.js";
+import { PlayerStatus } from "@jchptf/minesweeper-contract";
+import { RevealedCellContent } from "./dto/replies/revealed-cell-content.class.js";
+import { IGameBoard } from "./entity/game-board.interface.js";
+import { getCellBoundaryGenerator } from "./entity/cell-boundary.function.js";
+import { getCellIndexToCoordinates } from "./entity/cell-index-to-coordinates.function.js";
+import { IGameBoardService } from "./interfaces/game-board-service.interface.js";
+import { HAS_MINE_CONTENT } from "./interfaces/constants.js";
+import { IRandomGenerator } from "../utility/random-generator.interface.js";
+import { UUID } from "../utility/uuid.type.js";
+import { UTILITY_DI_TYPES } from "../utility/di.symbols.js";
 
 @Injectable()
-export class GameBoardService implements IGameBoardService
-{
+export class GameBoardService implements IGameBoardService {
    constructor(
-      @InjectModel('GameBoard') private readonly gameBoardModel: mongoose.Model<IGameBoard>,
-      @Inject(UTILITY_DI_TYPES.RandomGenerator) private readonly randomGenerator: IRandomGenerator)
-   {}
+      @InjectModel("GameBoard")
+      private readonly gameBoardModel: mongoose.Model<IGameBoard>,
+      @Inject(UTILITY_DI_TYPES.RandomGenerator)
+      private readonly randomGenerator: IRandomGenerator,
+   ) {}
 
-   async createGameBoard(gameBoardId: UUID, {xSize, ySize, mineCount}: CreateGameRequestDto): Promise<GameCreatedDto>
-   {
+   async createGameBoard(
+      gameBoardId: UUID,
+      { xSize, ySize, mineCount }: CreateGameRequestDto,
+   ): Promise<GameCreatedDto> {
       const cellIndexMap = getCellIndexToCoordinates(xSize, ySize);
       const cellBoundaryGen = getCellBoundaryGenerator(xSize, ySize);
 
@@ -75,34 +82,49 @@ export class GameBoardService implements IGameBoardService
       return new GameCreatedDto(gameBoardId, nextTurnId);
    }
 
-   async makeMove(gameBoardId: UUID, {turnId, xCell, yCell} : MakeMoveRequestDto): Promise<PlayerTurnOutcomeDto>
-   {
-      const gameBoardList: IGameBoard[] =
-         await this.gameBoardModel.find({ gameBoardId }).exec();
+   async makeMove(
+      gameBoardId: UUID,
+      { turnId, xCell, yCell }: MakeMoveRequestDto,
+   ): Promise<PlayerTurnOutcomeDto> {
+      const gameBoardList: IGameBoard[] = await this.gameBoardModel
+         .find({ gameBoardId })
+         .exec();
 
       if (gameBoardList.length < 1) {
          throw new NotFoundException(`No game board found for ${gameBoardId}`);
-      } else if(gameBoardList.length > 1) {
-         throw new ConflictException(`More than one game board found for ${gameBoardId}`);
+      } else if (gameBoardList.length > 1) {
+         throw new ConflictException(
+            `More than one game board found for ${gameBoardId}`,
+         );
       }
 
       const gameBoard = gameBoardList[0];
 
       if (gameBoard.nextTurnId < 0) {
          if (gameBoard.safeCellsLeft > 0) {
-            throw new NotAcceptableException(`Game ${gameBoardId} has already ended for a loss`);
+            throw new NotAcceptableException(
+               `Game ${gameBoardId} has already ended for a loss`,
+            );
          } else {
-            throw new NotAcceptableException(`Game ${gameBoardId} has already ended for a win`);
+            throw new NotAcceptableException(
+               `Game ${gameBoardId} has already ended for a win`,
+            );
          }
       }
       if (turnId !== gameBoard.nextTurnId) {
-         throw new NotAcceptableException(`${turnId} not equal to ${gameBoard.nextTurnId} indicates move is out-of-sequence`);
+         throw new NotAcceptableException(
+            `${turnId} not equal to ${gameBoard.nextTurnId} indicates move is out-of-sequence`,
+         );
       }
-      if ((xCell >= gameBoard.xSize) || (xCell < 0)) {
-         throw new BadRequestException(`x dimension, ${xCell}, is out of bounds.`);
+      if (xCell >= gameBoard.xSize || xCell < 0) {
+         throw new BadRequestException(
+            `x dimension, ${xCell}, is out of bounds.`,
+         );
       }
-      if ((yCell >= gameBoard.ySize) || (yCell < 0)) {
-         throw new BadRequestException(`y dimension, ${yCell}, is out of bounds.`);
+      if (yCell >= gameBoard.ySize || yCell < 0) {
+         throw new BadRequestException(
+            `y dimension, ${yCell}, is out of bounds.`,
+         );
       }
 
       const cellGrid: NdArray<Int8Array> = ndarray(gameBoard.boardState, [
@@ -120,38 +142,50 @@ export class GameBoardService implements IGameBoardService
          cellsRevealed = [];
       } else if (content >= 0) {
          cellGrid.set(xCell, yCell, -1);
-         cellsRevealed = [{xCell, yCell, content}];
+         cellsRevealed = [{ xCell, yCell, content }];
 
          if (content == 0) {
-            const boundaryGen =
-               getCellBoundaryGenerator(gameBoard.xSize, gameBoard.ySize);
+            const boundaryGen = getCellBoundaryGenerator(
+               gameBoard.xSize,
+               gameBoard.ySize,
+            );
             this.expandRevealedCells(
-               cellsRevealed, cellGrid, boundaryGen, xCell, yCell);
+               cellsRevealed,
+               cellGrid,
+               boundaryGen,
+               xCell,
+               yCell,
+            );
          }
 
-         gameBoard.safeCellsLeft = gameBoard.safeCellsLeft - cellsRevealed.length;
+         gameBoard.safeCellsLeft =
+            gameBoard.safeCellsLeft - cellsRevealed.length;
 
          if (gameBoard.safeCellsLeft == 0) {
             playerStatus = PlayerStatus.WINNER;
          }
       } else {
-         throw new ConflictException(`${xCell}, ${yCell} has already been cleared in ${gameBoardId}`);
+         throw new ConflictException(
+            `${xCell}, ${yCell} has already been cleared in ${gameBoardId}`,
+         );
       }
 
       if (playerStatus === PlayerStatus.PLAYING) {
          // Set new turn Id to match on player's next move.
-         gameBoard.nextTurnId = this.randomGenerator.randomInt();
+         gameBoard.nextTurnId = this.randomGenerator.randomInt(2147483647);
       } else {
          // Since game is over, reveal mine locations and clear next-turn id.
          gameBoard.nextTurnId = -1;
 
          // Mine locations are stored using their one-dimensional index, so map
          // them back to cartesian coordinates for return signature compliance.
-         const cellIndexMap =
-            getCellIndexToCoordinates(gameBoard.xSize, gameBoard.ySize);
+         const cellIndexMap = getCellIndexToCoordinates(
+            gameBoard.xSize,
+            gameBoard.ySize,
+         );
          for (let nextIndex of gameBoard.mineLocations) {
             const [xCell, yCell] = cellIndexMap(nextIndex);
-            cellsRevealed.push({xCell, yCell, content: 9});
+            cellsRevealed.push({ xCell, yCell, content: 9 });
          }
       }
 
@@ -160,7 +194,7 @@ export class GameBoardService implements IGameBoardService
          afterTurnId: turnId,
          nextTurnId: gameBoard.nextTurnId,
          cellsRevealed,
-         safeCellsLeft: gameBoard.safeCellsLeft
+         safeCellsLeft: gameBoard.safeCellsLeft,
       };
       console.log(retVal);
 
@@ -174,17 +208,26 @@ export class GameBoardService implements IGameBoardService
    private expandRevealedCells(
       revealedCells: RevealedCellContent[],
       cellGrid: NdArray<Int8Array>,
-      boundaryGen: (xIndex: number, yIndex: number) => IterableIterator<[number, number]>,
+      boundaryGen: (
+         xIndex: number,
+         yIndex: number,
+      ) => IterableIterator<[number, number]>,
       fromXCell: number,
-      fromYCell: number)
-   {
+      fromYCell: number,
+   ) {
       for (let [xCell, yCell] of boundaryGen(fromXCell, fromYCell)) {
          const content = cellGrid.get(xCell, yCell);
          if (content >= 0) {
             cellGrid.set(xCell, yCell, -1);
-            revealedCells.push({xCell, yCell, content});
+            revealedCells.push({ xCell, yCell, content });
             if (content == 0) {
-               this.expandRevealedCells(revealedCells, cellGrid, boundaryGen, xCell, yCell);
+               this.expandRevealedCells(
+                  revealedCells,
+                  cellGrid,
+                  boundaryGen,
+                  xCell,
+                  yCell,
+               );
             }
          }
       }

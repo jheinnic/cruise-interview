@@ -1,9 +1,11 @@
-import {IsDefined, IsPositive, Max, Min} from 'class-validator';
-import {RevealedCellContent} from './revealed-cell-content.class.js';
-import {IPlayerTurnOutcomeDto, PlayerStatus} from '@jchptf/minesweeper-contract';
+import { IsDefined, IsPositive, Max, Min, IsUUID } from "class-validator";
+import { RevealedCellContent } from "./revealed-cell-content.class.js";
+import {
+   IPlayerTurnOutcomeDto,
+   PlayerStatus,
+} from "@jchptf/minesweeper-contract";
+export class PlayerTurnOutcomeDto implements IPlayerTurnOutcomeDto {
 
-export class PlayerTurnOutcomeDto implements IPlayerTurnOutcomeDto
-{
    @IsPositive()
    @Max(2147483647)
    readonly afterTurnId: number;
@@ -26,9 +28,8 @@ export class PlayerTurnOutcomeDto implements IPlayerTurnOutcomeDto
       nextTurnId: number,
       playerStatus: PlayerStatus,
       cellsRevealed: ReadonlyArray<RevealedCellContent>,
-      safeCellsLeft: number
-   )
-   {
+      safeCellsLeft: number,
+   ) {
       this.afterTurnId = afterTurnId;
       this.nextTurnId = nextTurnId;
       this.playerStatus = playerStatus;
