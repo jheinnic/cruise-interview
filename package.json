@@ -1,4 +1,6 @@
 {
+  "name": "minesweeper-backend",
+  "version": "0.3.0",
   "type": "module",
   "scripts": {
     "build": "npm run clean && tsc --declaration",
@@ -9,6 +11,7 @@
     "test": "rm -rf build && mkdir build && tsc -p test && nyc mocha build/test/*.js",
     "run": "node ./dist/minesweeper.main.js"
   },
+  "nodeVersion": "24.15.0",
   "dependencies": {
     "@jchptf/minesweeper-contract": "github:jheinnic/minesweeper-contract#semver:^0.3.0",
     "@loopback/metadata": "^1.0.1",
