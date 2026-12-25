@@ -66,20 +66,27 @@ export class GameBoardService implements IGameBoardService {
          }
       }
 
-      const nextTurnId = this.randomGenerator.randomInt();
+      const nextTurnId = this.randomGenerator.randomInt(2147483647);
+      const safeCellsLeft = cellCount - mineCount;
       const createdGameBoard = new this.gameBoardModel({
          gameBoardId,
          nextTurnId,
          xSize,
          ySize,
          boardState,
+         safeCellsLeft,
          mineLocations: cellIndices.slice(0, mineCount),
-         safeCellsLeft: cellCount - mineCount
       });
 
       await createdGameBoard.save();
 
-      return new GameCreatedDto(gameBoardId, nextTurnId);
+      return new GameCreatedDto(
+         gameBoardId,
+         nextTurnId,
+         xSize,
+         ySize,
+         safeCellsLeft,
+      );
    }
 
    async makeMove(
@@ -191,6 +198,7 @@ export class GameBoardService implements IGameBoardService {
 
       const retVal = {
          playerStatus,
+         gameBoardId,
          afterTurnId: turnId,
          nextTurnId: gameBoard.nextTurnId,
          cellsRevealed,
