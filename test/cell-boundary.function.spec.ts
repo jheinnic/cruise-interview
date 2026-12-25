@@ -1,4 +1,4 @@
-import {getCellBoundaryGenerator} from '../src/minesweeper/mine-sweep/entity/cell-boundary.function';
+import {getCellBoundaryGenerator} from '../src/minesweeper/mine-sweep/entity/cell-boundary.function.js';
 import {fail} from 'assert';
 import {expect} from 'chai';
 
@@ -19,7 +19,7 @@ describe('getCellBoundaryGenerator', () => {
       } catch(e) { }
    });
 
-   it('Recognizes all four corners correctly', () => {
+   // it('Recognizes all four corners correctly', () => {
       it('handles the bottom-left', () => {
          const generator = sut(11, 11);
          const result = [... generator(0, 0)];
@@ -56,9 +56,9 @@ describe('getCellBoundaryGenerator', () => {
                [[9, 10], [10, 9], [9, 9]]
             );
       });
-   });
+   // });
 
-   it('Recognizes points along any of four edges', () => {
+   // it('Recognizes points along any of four edges', () => {
       it('handles the left edge', () => {
          const generator = sut(11, 11);
          const result = [... generator(0, 5)];
@@ -95,7 +95,7 @@ describe('getCellBoundaryGenerator', () => {
                [[6, 0], [6, 1], [5, 1], [4, 1], [4, 0]]
             );
       });
-   });
+   // });
 
    it('handles points on the interior', () => {
       const generator = sut(11, 11);

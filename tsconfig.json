@@ -47,10 +47,7 @@
   },
   "compileOnSave": true,
   "include": [
-    "src/**/*.ts",
+    "src/**/*.ts"
   ],
-  "exclude": [
-    "dist",
-    "node_modules",
-  ]
+   "exclude": ["src/cqrs/**", "dist/**", "node_modules/**"]
 }

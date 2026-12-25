@@ -1,8 +1,9 @@
 import {RevealedCellContent} from './revealed-cell-content.class.js';
 import {IsDefined, IsPositive, IsUUID, Max} from 'class-validator';
+import {IGameResumedDto} from '@jchptf/minesweeper-contract';
 import {UUID} from '../../../utility/uuid.type.js';
 
-export class GameResumedDto
+export class GameResumedDto implements IGameResumedDto
 {
    @IsUUID()
    public readonly gameBoardId: UUID;

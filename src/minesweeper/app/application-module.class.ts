@@ -5,7 +5,10 @@ import {UtilityModule} from '../utility/utility.module.js';
 
 @Module({
    imports: [
-      MongooseModule.forRoot('mongodb://localhost/nest'),
+      MongooseModule.forRoot('mongodb://localhost/nest', {
+         useNewUrlParser: true,
+         useUnifiedTopology: true,
+      }),
       UtilityModule,
       MineSweeperModule,
    ],

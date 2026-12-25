@@ -1,6 +1,7 @@
 import {IsPositive, Max, Min} from 'class-validator';
+import {IMakeMoveRequestDto} from '@jchptf/minesweeper-contract';
 
-export class MakeMoveRequestDto {
+export class MakeMoveRequestDto implements IMakeMoveRequestDto {
    @IsPositive()
    @Max(2147483647)
    public readonly turnId: number = 0;
@@ -11,6 +12,3 @@ export class MakeMoveRequestDto {
    @Min(0)
    public readonly yCell: number = 0;
 }
-
-
-export interface IMakeMoveRequestDto extends MakeMoveRequestDto { }
